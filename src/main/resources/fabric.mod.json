@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "shieldswap",
+  "version": "${version}",
+  "name": "Shield Swap",
+  "description": "Auto-swaps to a sword or mace with Breach 4 + Unbreaking 3 when you hit a blocking target. Keybinds live only in the mod menu.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.shieldswap.ShieldSwapClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
