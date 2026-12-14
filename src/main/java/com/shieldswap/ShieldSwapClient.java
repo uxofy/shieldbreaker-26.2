@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -85,7 +84,7 @@ public class ShieldSwapClient implements ClientModInitializer {
         }
 
         // Own key polling: binds are NOT registered in Minecraft's Controls screen.
-        if (mc.screen != null) {
+        if (mc.gui.screen() != null) {
             toggleWasDown = menuWasDown = true; // avoid firing right after closing a screen
             return;
         }
@@ -95,14 +94,12 @@ public class ShieldSwapClient implements ClientModInitializer {
         if (toggleDown && !toggleWasDown) {
             cfg.enabled = !cfg.enabled;
             Cfg.save();
-            mc.player.displayClientMessage(
-                    Component.literal("Shield Swap: " + (cfg.enabled ? "ON" : "OFF")), true);
         }
         toggleWasDown = toggleDown;
 
         boolean menuDown = isDown(mc, cfg.menuKey);
         if (menuDown && !menuWasDown) {
-            mc.setScreen(new MenuScreen());
+            mc.gui.setScreen(new MenuScreen());
         }
         menuWasDown = menuDown;
     }

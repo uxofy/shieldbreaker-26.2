@@ -22,7 +22,7 @@ public class MenuScreen extends Screen {
         int w = 220, x = this.width / 2 - w / 2, y = this.height / 4, step = 24;
 
         addRenderableWidget(new StringWidget(x, y - 22, w, 14,
-                Component.literal("Shield Swap  (Breach 4 + Unbreaking 3)"), this.font).alignCenter());
+                Component.literal("Shield Swap  (Breach 4 + Unbreaking 3)"), this.font));
 
         enabledBtn = addRenderableWidget(Button.builder(label("Enabled", cfg.enabled), b -> {
             cfg.enabled = !cfg.enabled;
